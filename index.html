@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>SiagaTB — Puskesmas Sukamaju</title>
+    <style>
+      :root {
+        --navy: #17324d;
+        --navy2: #264861;
+        --teal: #2c7a73;
+        --tealsoft: #e8f4f2;
+        --cream: #f7f4ee;
+        --paper: #fffdf9;
+        --line: #d7dde2;
+        --ink: #1f2933;
+        --muted: #687583;
+        --warning: #b7791f;
+        --shadow: 0 18px 45px rgba(23, 50, 77, 0.09);
+        --radius: 16px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .container {
+        width: min(1180px, calc(100% - 32px));
+        margin: auto;
+      }
+      .topbar {
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .topbar-inner {
+        min-height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+      }
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: var(--navy);
+        color: white;
+        font-weight: 800;
+      }
+      .brand strong {
+        display: block;
+        font-size: 18px;
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav button {
+        border: 0;
+        background: transparent;
+        padding: 10px 13px;
+        border-radius: 9px;
+        color: #344453;
+        font-weight: 650;
+      }
+      .nav button:hover,
+      .nav button.active {
+        background: var(--tealsoft);
+        color: var(--teal);
+      }
+      .nav .primary {
+        background: var(--navy);
+        color: white;
+      }
+      .nav .primary:hover {
+        background: var(--navy2);
+        color: white;
+      }
+      .menu-btn {
+        display: none;
+        border: 0;
+        background: #eef1f3;
+        padding: 9px 11px;
+        border-radius: 9px;
+      }
+      .mobile-nav {
+        display: none;
+        padding-bottom: 12px;
+      }
+      .mobile-nav.show {
+        display: grid;
+        gap: 7px;
+      }
+      .mobile-nav button {
+        border: 0;
+        background: #eef1f3;
+        padding: 11px;
+        border-radius: 9px;
+        text-align: left;
+      }
+      .page {
+        display: none;
+        padding: 38px 0 64px;
+      }
+      .page.active {
+        display: block;
+      }
+      #homePage {
+        padding: 0;
+      }
+      .hero {
+        padding: 72px 0 56px;
+        background:
+          linear-gradient(rgba(247, 244, 238, 0.94), rgba(247, 244, 238, 0.94)),
+          repeating-linear-gradient(
+            90deg,
+            transparent 0 39px,
+            rgba(23, 50, 77, 0.03) 40px
+          );
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 46px;
+        align-items: center;
+      }
+      .kicker {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--teal);
+        font-weight: 800;
+      }
+      h1 {
+        font-family: Georgia, serif;
+        font-size: clamp(40px, 6vw, 68px);
+        line-height: 1.04;
+        margin: 14px 0 18px;
+        color: var(--navy);
+        letter-spacing: -0.025em;
+      }
+      .hero p {
+        font-size: 18px;
+        line-height: 1.75;
+        color: #50606d;
+        max-width: 700px;
+      }
+      .actions {
+        display: flex;
+        gap: 11px;
+        flex-wrap: wrap;
+        margin-top: 26px;
+      }
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 12px 17px;
+        font-weight: 750;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .btn-primary {
+        background: var(--navy);
+        color: white;
+      }
+      .btn-primary:hover {
+        background: var(--navy2);
+      }
+      .btn-secondary {
+        background: var(--teal);
+        color: white;
+      }
+      .btn-outline {
+        background: var(--paper);
+        border-color: var(--line);
+        color: var(--navy);
+      }
+      .btn-soft {
+        background: var(--tealsoft);
+        color: var(--teal);
+      }
+      .summary-card {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+      .summary-card h3 {
+        margin: 0 0 16px;
+        color: var(--navy);
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+        padding: 14px 0;
+        border-bottom: 1px solid #e8ebee;
+      }
+      .step:last-child {
+        border-bottom: 0;
+      }
+      .step-num {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--tealsoft);
+        display: grid;
+        place-items: center;
+        color: var(--teal);
+        font-weight: 800;
+      }
+      .step p {
+        margin: 4px 0 0;
+        font-size: 14px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+      .note {
+        margin-top: 24px;
+        background: #fff8e8;
+        border: 1px solid #ead8ad;
+        border-left: 4px solid var(--warning);
+        padding: 14px 16px;
+        border-radius: 10px;
+        line-height: 1.6;
+        color: #765217;
+      }
+      .section {
+        padding: 56px 0;
+      }
+      .section-title {
+        font-family: Georgia, serif;
+        font-size: 34px;
+        color: var(--navy);
+        margin: 0 0 10px;
+      }
+      .section-subtitle {
+        color: var(--muted);
+        line-height: 1.7;
+        margin: 0 0 28px;
+      }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .card,
+      .panel,
+      .stat {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: 0 8px 24px rgba(23, 50, 77, 0.05);
+      }
+      .card {
+        padding: 22px;
+      }
+      .card .label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: var(--teal);
+        font-weight: 800;
+      }
+      .card h3 {
+        color: var(--navy);
+        margin: 9px 0 8px;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .page-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        align-items: flex-start;
+        margin-bottom: 24px;
+      }
+      .page-head h2 {
+        font-family: Georgia, serif;
+        font-size: 34px;
+        color: var(--navy);
+        margin: 0;
+      }
+      .page-head p {
+        margin: 7px 0 0;
+        color: var(--muted);
+      }
+      .panel {
+        padding: 24px;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .field.full {
+        grid-column: 1/-1;
+      }
+      label {
+        font-weight: 700;
+        color: #304252;
+        font-size: 14px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border: 1px solid #c9d0d6;
+        background: #fff;
+        border-radius: 9px;
+        padding: 12px 13px;
+        outline: none;
+        color: var(--ink);
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: var(--teal);
+        box-shadow: 0 0 0 3px rgba(44, 122, 115, 0.12);
+      }
+      textarea {
+        min-height: 105px;
+        resize: vertical;
+      }
+      .check-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .check {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border: 1px solid var(--line);
+        padding: 11px 12px;
+        border-radius: 9px;
+        background: #fff;
+      }
+      .check input {
+        width: auto;
+      }
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .success {
+        text-align: center;
+        background: #eef8f1;
+        border: 1px solid #c7dfcd;
+        border-radius: 16px;
+        padding: 32px;
+      }
+      .success-code {
+        display: inline-block;
+        margin: 12px 0;
+        padding: 11px 15px;
+        border: 1px dashed #7cad8a;
+        border-radius: 10px;
+        background: white;
+        font-size: 21px;
+        font-weight: 800;
+      }
+      .login-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .login-side {
+        background: var(--navy);
+        color: white;
+        border-radius: 16px;
+        padding: 28px;
+      }
+      .login-side p {
+        color: #d9e3ea;
+        line-height: 1.65;
+      }
+      .credential {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.17);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+      }
+      .dashboard-layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        gap: 22px;
+      }
+      .sidebar {
+        background: var(--navy);
+        border-radius: 16px;
+        padding: 16px;
+        color: white;
+        height: max-content;
+        position: sticky;
+        top: 90px;
+      }
+      .profile {
+        padding: 9px 8px 16px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+        margin-bottom: 10px;
+      }
+      .profile small {
+        color: #b8c6d1;
+      }
+      .side-btn {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: #dbe4eb;
+        text-align: left;
+        padding: 11px 12px;
+        border-radius: 9px;
+        margin: 3px 0;
+        font-weight: 650;
+      }
+      .side-btn:hover,
+      .side-btn.active {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .stat {
+        padding: 18px;
+      }
+      .stat small {
+        color: var(--muted);
+        font-weight: 700;
+      }
+      .stat strong {
+        display: block;
+        font-size: 28px;
+        color: var(--navy);
+        margin-top: 5px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 15px;
+      }
+      .toolbar input,
+      .toolbar select {
+        max-width: 245px;
+      }
+      .table-wrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        min-width: 920px;
+      }
+      th,
+      td {
+        padding: 13px 12px;
+        border-bottom: 1px solid #e9edf0;
+        text-align: left;
+        font-size: 14px;
+        vertical-align: top;
+      }
+      th {
+        background: #f0f3f5;
+        color: #5d6873;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      tr:hover td {
+        background: #fbfcfc;
+      }
+      .badge {
+        display: inline-flex;
+        padding: 5px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+      .s-new {
+        background: #e6eef7;
+        color: #355f87;
+      }
+      .s-verify {
+        background: #fff1d7;
+        color: #8a5f1f;
+      }
+      .s-verified {
+        background: #eee9f8;
+        color: #66528f;
+      }
+      .s-visit {
+        background: #e4f3f1;
+        color: #2a746d;
+      }
+      .s-visited {
+        background: #eaf5ec;
+        color: #477a56;
+      }
+      .s-referred {
+        background: #f8eadf;
+        color: #8f5a2f;
+      }
+      .s-done {
+        background: #e1f0e5;
+        color: #3f704d;
+      }
+      .s-invalid {
+        background: #f8e4e4;
+        color: #9b4545;
+      }
+      .link-btn {
+        border: 0;
+        background: transparent;
+        color: var(--teal);
+        font-weight: 800;
+        padding: 0;
+      }
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 20px;
+      }
+      .detail-section {
+        margin-bottom: 22px;
+      }
+      .detail-section h4 {
+        margin: 0 0 11px;
+        color: var(--navy);
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 11px;
+      }
+      .info {
+        background: #f5f7f8;
+        border: 1px solid #e3e8eb;
+        border-radius: 10px;
+        padding: 11px;
+      }
+      .info small {
+        display: block;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+      }
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 12px 1fr;
+        gap: 11px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--teal);
+        margin-top: 6px;
+      }
+      .timeline-item p {
+        margin: 3px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .lock-box {
+        background: #f4f1ea;
+        border: 1px solid #ddd4c5;
+        border-radius: 12px;
+        padding: 16px;
+        line-height: 1.6;
+        color: #655d51;
+      }
+      .owner-box {
+        background: var(--tealsoft);
+        border: 1px solid #c6e0dc;
+        border-radius: 12px;
+        padding: 14px;
+        color: #285f5a;
+      }
+      .footer {
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+        padding: 26px 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .toast {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        background: var(--navy);
+        color: white;
+        padding: 12px 15px;
+        border-radius: 10px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: 0.22s;
+        pointer-events: none;
+        z-index: 999;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(23, 50, 77, 0.48);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 100;
+      }
+      .modal.show {
+        display: flex;
+      }
+      .modal-card {
+        width: min(560px, 100%);
+        background: var(--paper);
+        border-radius: 16px;
+        padding: 24px;
+        max-height: 90vh;
+        overflow: auto;
+      }
+      .modal-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .modal-head button {
+        border: 0;
+        background: #edf0f2;
+        border-radius: 8px;
+        width: 34px;
+        height: 34px;
+      }
+      @media (max-width: 920px) {
+        .hero-grid,
+        .login-grid,
+        .detail-grid {
+          grid-template-columns: 1fr;
+        }
+        .feature-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .dashboard-layout {
+          grid-template-columns: 1fr;
+        }
+        .sidebar {
+          position: static;
+          display: flex;
+          overflow: auto;
+          gap: 6px;
+        }
+        .profile {
+          min-width: 210px;
+          border-bottom: 0;
+          border-right: 1px solid rgba(255, 255, 255, 0.13);
+        }
+        .side-btn {
+          width: auto;
+          white-space: nowrap;
+        }
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 680px) {
+        .container {
+          width: min(100% - 22px, 1180px);
+        }
+        .nav {
+          display: none;
+        }
+        .menu-btn {
+          display: block;
+        }
+        .hero {
+          padding-top: 46px;
+        }
+        .feature-grid,
+        .form-grid,
+        .check-grid,
+        .info-grid,
+        .stats {
+          grid-template-columns: 1fr;
+        }
+        .page-head {
+          flex-direction: column;
+        }
+        .form-actions,
+        .actions {
+          flex-direction: column;
+        }
+        .btn {
+          width: 100%;
+        }
+        .toolbar input,
+        .toolbar select {
+          max-width: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <div class="topbar-inner">
+          <a
+            href="#"
+            class="brand"
+            onclick="
+              navigate('home');
+              return false;
+            "
+            ><div class="brand-mark">TB</div>
+            <div>
+              <strong>SiagaTB</strong><small>Puskesmas Sukamaju</small>
+            </div></a
+          >
+          <nav class="nav">
+            <button class="active" onclick="navigate('home', this)">
+              Beranda</button
+            ><button onclick="navigate('report', this)">Buat Laporan</button
+            ><button onclick="navigate('track', this)">Cek Status</button
+            ><button class="primary" onclick="navigate('login')">
+              Login Petugas
+            </button>
+          </nav>
+          <button class="menu-btn" onclick="mobileNav.classList.toggle('show')">
+            ☰
+          </button>
+        </div>
+        <div class="mobile-nav" id="mobileNav">
+          <button
+            onclick="
+              navigate('home');
+              mobileNav.classList.remove('show');
+            "
+          >
+            Beranda</button
+          ><button
+            onclick="
+              navigate('report');
+              mobileNav.classList.remove('show');
+            "
+          >
+            Buat Laporan</button
+          ><button
+            onclick="
+              navigate('track');
+              mobileNav.classList.remove('show');
+            "
+          >
+            Cek Status</button
+          ><button
+            onclick="
+              navigate('login');
+              mobileNav.classList.remove('show');
+            "
+          >
+            Login Petugas
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section id="homePage" class="page active">
+        <div class="hero">
+          <div class="container hero-grid">
+            <div>
+              <div class="kicker">Pelaporan dini dugaan tuberkulosis</div>
+              <h1>Satu laporan, satu tindak lanjut yang jelas.</h1>
+              <p>
+                SiagaTB membantu masyarakat, keluarga, kader, dan tenaga
+                kesehatan menyampaikan dugaan TB langsung kepada Puskesmas
+                Sukamaju agar dapat segera diverifikasi dan ditindaklanjuti.
+              </p>
+              <div class="actions">
+                <button class="btn btn-primary" onclick="navigate('report')">
+                  Buat laporan dugaan TB</button
+                ><button class="btn btn-outline" onclick="navigate('track')">
+                  Cek perkembangan laporan
+                </button>
+              </div>
+              <div class="note">
+                Laporan melalui website bukan diagnosis. Penentuan TB tetap
+                dilakukan oleh tenaga kesehatan melalui pemeriksaan lebih
+                lanjut.
+              </div>
+            </div>
+            <div class="summary-card">
+              <h3>Bagaimana laporan diproses?</h3>
+              <div class="step">
+                <div class="step-num">1</div>
+                <div>
+                  <strong>Pelapor mengisi data</strong>
+                  <p>
+                    Identitas, alamat, gejala, dan kontak yang dapat dihubungi.
+                  </p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">2</div>
+                <div>
+                  <strong>Laporan masuk ke puskesmas</strong>
+                  <p>Semua laporan pada MVP ini masuk ke Puskesmas Sukamaju.</p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">3</div>
+                <div>
+                  <strong>Petugas mengambil laporan</strong>
+                  <p>
+                    Petugas yang siap menangani menekan tombol Ambil Laporan.
+                  </p>
+                </div>
+              </div>
+              <div class="step">
+                <div class="step-num">4</div>
+                <div>
+                  <strong>Status dan hasil diperbarui</strong>
+                  <p>
+                    Setelah diambil, petugas dapat mengisi status, jadwal, dan
+                    keterangan tindak lanjut.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="section">
+          <div class="container">
+            <h2 class="section-title">Fokus utama MVP</h2>
+            <p class="section-subtitle">
+              Dibuat ringkas agar mudah dipakai dan realistis selesai dalam
+              waktu singkat.
+            </p>
+            <div class="feature-grid">
+              <div class="card">
+                <div class="label">Pelapor</div>
+                <h3>Lapor tanpa akun</h3>
+                <p>Masyarakat cukup mengisi form dan menyimpan kode laporan.</p>
+              </div>
+              <div class="card">
+                <div class="label">Petugas</div>
+                <h3>Ambil laporan</h3>
+                <p>
+                  Petugas melihat detail lebih dulu, lalu mengambil laporan jika
+                  siap menjadi penanggung jawab.
+                </p>
+              </div>
+              <div class="card">
+                <div class="label">Admin</div>
+                <h3>Kontrol penuh</h3>
+                <p>
+                  Admin dapat mengganti status serta memindahkan penanggung
+                  jawab kepada petugas lain.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+      <section id="reportPage" class="page">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h2>Form Pelaporan Dugaan TB</h2>
+              <p>Laporan akan diteruskan ke Puskesmas Sukamaju.</p>
+            </div>
+            <button class="btn btn-outline" onclick="navigate('home')">
+              Kembali
+            </button>
+          </div>
+          <div class="panel" id="reportPanel">
+            <form id="reportForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Nama orang yang dilaporkan *</label
+                  ><input
+                    id="patientName"
+                    required
+                    placeholder="Nama lengkap atau nama panggilan"
+                  />
+                </div>
+                <div class="field">
+                  <label>Usia *</label
+                  ><input
+                    id="patientAge"
+                    required
+                    type="number"
+                    min="1"
+                    max="120"
+                    placeholder="Contoh: 45"
+                  />
+                </div>
+                <div class="field">
+                  <label>Jenis kelamin *</label
+                  ><select id="patientGender" required>
+                    <option value="">Pilih</option>
+                    <option>Laki-laki</option>
+                    <option>Perempuan</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Nomor telepon pasien/keluarga *</label
+                  ><input
+                    id="patientPhone"
+                    required
+                    placeholder="08xxxxxxxxxx"
+                  />
+                </div>
+                <div class="field">
+                  <label>Desa/Gampong *</label
+                  ><select id="patientVillage" required>
+                    <option value="">Pilih wilayah</option>
+                    <option>Gampong Sehat</option>
+                    <option>Gampong Harapan</option>
+                    <option>Gampong Damai</option>
+                    <option>Gampong Makmur</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Alamat lengkap *</label
+                  ><input
+                    id="patientAddress"
+                    required
+                    placeholder="Dusun, jalan, dan patokan rumah"
+                  />
+                </div>
+                <div class="field full">
+                  <label>Gejala yang terlihat *</label>
+                  <div class="check-grid">
+                    <label class="check"
+                      ><input
+                        type="checkbox"
+                        name="symptom"
+                        value="Batuk lebih dari 2 minggu"
+                      />
+                      Batuk lebih dari 2 minggu</label
+                    ><label class="check"
+                      ><input type="checkbox" name="symptom" value="Demam" />
+                      Demam</label
+                    ><label class="check"
+                      ><input
+                        type="checkbox"
+                        name="symptom"
+                        value="Berat badan menurun"
+                      />
+                      Berat badan menurun</label
+                    ><label class="check"
+                      ><input
+                        type="checkbox"
+                        name="symptom"
+                        value="Berkeringat malam"
+                      />
+                      Berkeringat pada malam hari</label
+                    ><label class="check"
+                      ><input
+                        type="checkbox"
+                        name="symptom"
+                        value="Nafsu makan menurun"
+                      />
+                      Nafsu makan menurun</label
+                    ><label class="check"
+                      ><input
+                        type="checkbox"
+                        name="symptom"
+                        value="Kontak erat pasien TB"
+                      />
+                      Pernah kontak erat dengan pasien TB</label
+                    >
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Lama batuk</label
+                  ><select id="coughDuration">
+                    <option>Tidak diketahui</option>
+                    <option>Kurang dari 2 minggu</option>
+                    <option>2–4 minggu</option>
+                    <option>Lebih dari 1 bulan</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Riwayat kontak dengan pasien TB</label
+                  ><select id="contactHistory">
+                    <option>Tidak diketahui</option>
+                    <option>Tidak ada</option>
+                    <option>Ada</option>
+                  </select>
+                </div>
+                <div class="field full">
+                  <label>Catatan tambahan</label
+                  ><textarea
+                    id="publicNotes"
+                    placeholder="Tuliskan informasi yang membantu petugas"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label>Nama pelapor *</label
+                  ><input
+                    id="reporterName"
+                    required
+                    placeholder="Nama pelapor"
+                  />
+                </div>
+                <div class="field">
+                  <label>Hubungan dengan pasien *</label
+                  ><select id="reporterRelation" required>
+                    <option value="">Pilih</option>
+                    <option>Diri sendiri</option>
+                    <option>Keluarga</option>
+                    <option>Tetangga</option>
+                    <option>Kader</option>
+                    <option>Tenaga kesehatan</option>
+                    <option>Lainnya</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Nomor telepon pelapor *</label
+                  ><input
+                    id="reporterPhone"
+                    required
+                    placeholder="08xxxxxxxxxx"
+                  />
+                </div>
+                <div class="field">
+                  <label>Email pelapor</label
+                  ><input
+                    id="reporterEmail"
+                    type="email"
+                    placeholder="contoh@email.com"
+                  />
+                </div>
+                <div class="field full">
+                  <label>Cara menerima informasi laporan</label>
+                  <div class="check-grid">
+                    <label class="check"
+                      ><input type="checkbox" checked disabled /> Ditampilkan
+                      pada halaman cek status</label
+                    ><label class="check"
+                      ><input id="notifyEmail" type="checkbox" /> Kirim kode dan
+                      pembaruan ke email</label
+                    >
+                  </div>
+                </div>
+                <div class="field full">
+                  <label class="check"
+                    ><input id="consent" type="checkbox" required /> Saya
+                    menyetujui data ini digunakan oleh Puskesmas Sukamaju untuk
+                    verifikasi dan tindak lanjut kesehatan.</label
+                  >
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="reset" class="btn btn-outline">Kosongkan</button
+                ><button type="submit" class="btn btn-primary">
+                  Kirim Laporan
+                </button>
+              </div>
+            </form>
+          </div>
+          <div id="reportSuccess" class="success hidden">
+            <h2>Laporan berhasil dikirim</h2>
+            <p>Kode laporan:</p>
+            <div class="success-code" id="generatedCode"></div>
+            <p id="emailSuccessText"></p>
+            <div class="actions" style="justify-content: center">
+              <button class="btn btn-primary" onclick="navigate('track')">
+                Cek status</button
+              ><button class="btn btn-outline" onclick="resetReport()">
+                Buat laporan baru
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="trackPage" class="page">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h2>Cek Status Laporan</h2>
+              <p>Gunakan kode laporan dan nomor telepon pelapor.</p>
+            </div>
+          </div>
+          <div class="panel" style="max-width: 680px; margin: auto">
+            <form id="trackForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label>Kode laporan</label
+                  ><input id="trackCode" required placeholder="TB-2026-0001" />
+                </div>
+                <div class="field">
+                  <label>Nomor telepon pelapor</label
+                  ><input id="trackPhone" required placeholder="08xxxxxxxxxx" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary">Lihat Status</button>
+              </div>
+            </form>
+            <div id="trackResult" class="hidden" style="margin-top: 20px"></div>
+          </div>
+        </div>
+      </section>
+      <section id="loginPage" class="page">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h2>Login Petugas</h2>
+              <p>Gunakan akun demo untuk mencoba alur petugas dan admin.</p>
+            </div>
+          </div>
+          <div class="login-grid">
+            <div class="panel">
+              <form id="loginForm">
+                <div class="field">
+                  <label>Email</label
+                  ><input
+                    id="loginUser"
+                    required
+                    placeholder="admin@siagatb.test"
+                  />
+                </div>
+                <div class="field" style="margin-top: 15px">
+                  <label>Password</label
+                  ><input
+                    id="loginPass"
+                    type="password"
+                    required
+                    placeholder="••••••••"
+                  />
+                </div>
+                <button
+                  class="btn btn-primary"
+                  style="width: 100%; margin-top: 20px"
+                >
+                  Masuk
+                </button>
+              </form>
+            </div>
+            <div class="login-side">
+              <h3>Akun demo</h3>
+              <p>Password untuk semua akun: <strong>demo123</strong></p>
+              <div class="credential">
+                <strong>Admin Puskesmas</strong
+                ><br />admin@siagatb.test<br /><small
+                  >Dapat mengubah status dan memindahkan penanggung
+                  jawab.</small
+                >
+              </div>
+              <div class="credential">
+                <strong>Petugas Rina</strong><br />rina@siagatb.test<br /><small
+                  >Dapat mengambil laporan dan memperbarui laporan yang
+                  diambil.</small
+                >
+              </div>
+              <div class="credential">
+                <strong>Petugas Yudi</strong><br />yudi@siagatb.test<br /><small
+                  >Akun petugas kedua untuk mencoba pergantian penanggung
+                  jawab.</small
+                >
+              </div>
+              <div class="actions">
+                <button
+                  type="button"
+                  class="btn btn-outline"
+                  onclick="fillLogin('admin@siagatb.test')"
+                >
+                  Admin</button
+                ><button
+                  type="button"
+                  class="btn btn-outline"
+                  onclick="fillLogin('rina@siagatb.test')"
+                >
+                  Petugas Rina
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="dashboardPage" class="page">
+        <div class="container dashboard-layout">
+          <aside class="sidebar">
+            <div class="profile">
+              <strong id="sideName"></strong><br /><small id="sideRole"></small>
+            </div>
+            <button
+              class="side-btn active"
+              onclick="showSection('overview', this)"
+            >
+              Ringkasan</button
+            ><button class="side-btn" onclick="showSection('reports', this)">
+              Daftar Laporan</button
+            ><button
+              class="side-btn"
+              onclick="showSection('notifications', this)"
+            >
+              Notifikasi</button
+            ><button class="side-btn" onclick="logout()">Keluar</button>
+          </aside>
+          <div>
+            <div id="overviewSection">
+              <div class="page-head">
+                <div>
+                  <h2>Dashboard Puskesmas</h2>
+                  <p id="dashboardText"></p>
+                </div>
+                <button class="btn btn-soft" onclick="navigate('report')">
+                  + Input laporan
+                </button>
+              </div>
+              <div class="stats">
+                <div class="stat">
+                  <small>Total laporan</small><strong id="statTotal">0</strong>
+                </div>
+                <div class="stat">
+                  <small>Belum diambil</small><strong id="statOpen">0</strong>
+                </div>
+                <div class="stat">
+                  <small>Sedang ditangani</small
+                  ><strong id="statOwned">0</strong>
+                </div>
+                <div class="stat">
+                  <small>Selesai</small><strong id="statDone">0</strong>
+                </div>
+              </div>
+              <div class="panel">
+                <h3 style="margin-top: 0; color: var(--navy)">
+                  Laporan terbaru
+                </h3>
+                <div id="recentReports"></div>
+              </div>
+            </div>
+            <div id="reportsSection" class="hidden">
+              <div class="page-head">
+                <div>
+                  <h2>Daftar Laporan</h2>
+                  <p>
+                    Semua laporan pada sistem ini berasal dari wilayah Puskesmas
+                    Sukamaju.
+                  </p>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="toolbar">
+                  <input
+                    id="searchInput"
+                    placeholder="Cari kode, nama, atau alamat"
+                    oninput="renderReports()"
+                  /><select id="statusFilter" onchange="renderReports()">
+                    <option value="">Semua status</option></select
+                  ><select id="ownerFilter" onchange="renderReports()">
+                    <option value="">Semua penanggung jawab</option>
+                    <option value="none">Belum diambil</option>
+                    <option>Perawat Rina</option>
+                    <option>Perawat Yudi</option>
+                  </select>
+                </div>
+                <div id="reportsTable"></div>
+              </div>
+            </div>
+            <div id="notificationsSection" class="hidden">
+              <div class="page-head">
+                <div>
+                  <h2>Notifikasi</h2>
+                  <p>
+                    Simulasi notifikasi laporan dan perubahan penanggung jawab.
+                  </p>
+                </div>
+              </div>
+              <div class="panel" id="notificationList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="detailPage" class="page">
+        <div class="container">
+          <div class="page-head">
+            <div>
+              <h2 id="detailTitle">Detail Laporan</h2>
+              <p id="detailSubtitle"></p>
+            </div>
+            <button
+              class="btn btn-outline"
+              onclick="
+                navigate('dashboard');
+                showSection('reports');
+              "
+            >
+              Kembali ke daftar
+            </button>
+          </div>
+          <div class="detail-grid">
+            <div class="panel" id="detailMain"></div>
+            <div class="panel" id="detailAction"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        Prototipe SiagaTB — Puskesmas Sukamaju. Seluruh data pada halaman ini
+        merupakan data simulasi.
+      </div>
+    </footer>
+    <div class="toast" id="toast"></div>
+    <div class="modal" id="emailModal">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 style="margin: 0; color: var(--navy)">
+            Kirim Ringkasan melalui Email
+          </h3>
+          <button onclick="closeEmailModal()">✕</button>
+        </div>
+        <div class="field">
+          <label>Email tujuan</label><input id="emailTo" />
+        </div>
+        <div class="field" style="margin-top: 12px">
+          <label>Subjek</label><input id="emailSubject" />
+        </div>
+        <div class="field" style="margin-top: 12px">
+          <label>Isi email</label
+          ><textarea id="emailBody" style="min-height: 190px"></textarea>
+        </div>
+        <button
+          class="btn btn-primary"
+          style="width: 100%; margin-top: 14px"
+          onclick="simulateSendEmail()"
+        >
+          Kirim Email Simulasi
+        </button>
+      </div>
+    </div>
+    <script>
+      const statuses = [
+        "Baru Masuk",
+        "Menunggu Verifikasi",
+        "Terverifikasi",
+        "Kunjungan Dijadwalkan",
+        "Sudah Dikunjungi",
+        "Dirujuk untuk Pemeriksaan",
+        "Selesai",
+        "Laporan Tidak Valid",
+      ];
+      const officers = ["Perawat Rina", "Perawat Yudi"];
+      const seeds = [
+        {
+          id: "TB-2026-0001",
+          patientName: "Rahmad",
+          age: 46,
+          gender: "Laki-laki",
+          phone: "081234567801",
+          village: "Gampong Sehat",
+          address: "Dusun Melati, dekat meunasah",
+          symptoms: [
+            "Batuk lebih dari 2 minggu",
+            "Berat badan menurun",
+            "Berkeringat malam",
+          ],
+          coughDuration: "2–4 minggu",
+          contactHistory: "Tidak diketahui",
+          reporterName: "Marlina",
+          reporterRelation: "Keluarga",
+          reporterPhone: "081234567811",
+          reporterEmail: "marlina@example.com",
+          notifyEmail: true,
+          publicNotes: "Pasien terlihat lemah sejak satu minggu terakhir.",
+          status: "Baru Masuk",
+          officer: "",
+          visitDate: "",
+          result: "",
+          recommendation: "",
+          createdAt: "23 Juli 2026, 08.15",
+          history: [
+            {
+              title: "Laporan dibuat",
+              note: "Laporan dikirim oleh keluarga pasien.",
+              time: "23 Juli 2026, 08.15",
+            },
+          ],
+        },
+        {
+          id: "TB-2026-0002",
+          patientName: "Siti Aminah",
+          age: 38,
+          gender: "Perempuan",
+          phone: "081234567802",
+          village: "Gampong Harapan",
+          address: "Lorong Puskesmas Lama No. 4",
+          symptoms: [
+            "Batuk lebih dari 2 minggu",
+            "Demam",
+            "Nafsu makan menurun",
+          ],
+          coughDuration: "Lebih dari 1 bulan",
+          contactHistory: "Ada",
+          reporterName: "Nuraini",
+          reporterRelation: "Kader",
+          reporterPhone: "081234567812",
+          reporterEmail: "",
+          notifyEmail: false,
+          publicNotes: "Pernah tinggal serumah dengan pasien TB.",
+          status: "Menunggu Verifikasi",
+          officer: "Perawat Rina",
+          visitDate: "",
+          result: "Keluarga sudah dihubungi.",
+          recommendation: "",
+          createdAt: "22 Juli 2026, 15.20",
+          history: [
+            {
+              title: "Laporan dibuat",
+              note: "Laporan dikirim oleh kader.",
+              time: "22 Juli 2026, 15.20",
+            },
+            {
+              title: "Laporan diambil",
+              note: "Perawat Rina menjadi penanggung jawab.",
+              time: "22 Juli 2026, 15.45",
+            },
+          ],
+        },
+        {
+          id: "TB-2026-0003",
+          patientName: "Ardiansyah",
+          age: 55,
+          gender: "Laki-laki",
+          phone: "081234567803",
+          village: "Gampong Damai",
+          address: "Jalan Kebun Baru, rumah pagar hijau",
+          symptoms: ["Batuk lebih dari 2 minggu", "Berat badan menurun"],
+          coughDuration: "Lebih dari 1 bulan",
+          contactHistory: "Tidak ada",
+          reporterName: "Fitri",
+          reporterRelation: "Tetangga",
+          reporterPhone: "081234567813",
+          reporterEmail: "fitri@example.com",
+          notifyEmail: true,
+          publicNotes: "",
+          status: "Kunjungan Dijadwalkan",
+          officer: "Perawat Yudi",
+          visitDate: "24 Juli 2026, 10.00",
+          result: "Keluarga bersedia menerima kunjungan.",
+          recommendation: "",
+          createdAt: "21 Juli 2026, 10.05",
+          history: [
+            {
+              title: "Laporan dibuat",
+              note: "Laporan dikirim oleh tetangga.",
+              time: "21 Juli 2026, 10.05",
+            },
+            {
+              title: "Laporan diambil",
+              note: "Perawat Yudi menjadi penanggung jawab.",
+              time: "21 Juli 2026, 10.20",
+            },
+            {
+              title: "Kunjungan dijadwalkan",
+              note: "Kunjungan pada 24 Juli 2026 pukul 10.00.",
+              time: "22 Juli 2026, 09.00",
+            },
+          ],
+        },
+        {
+          id: "TB-2026-0004",
+          patientName: "M. Yusuf",
+          age: 62,
+          gender: "Laki-laki",
+          phone: "081234567804",
+          village: "Gampong Makmur",
+          address: "Dusun Mawar, sebelah balai desa",
+          symptoms: ["Batuk lebih dari 2 minggu", "Demam"],
+          coughDuration: "2–4 minggu",
+          contactHistory: "Tidak diketahui",
+          reporterName: "Yusuf",
+          reporterRelation: "Diri sendiri",
+          reporterPhone: "081234567804",
+          reporterEmail: "",
+          notifyEmail: false,
+          publicNotes: "",
+          status: "Selesai",
+          officer: "Perawat Rina",
+          visitDate: "20 Juli 2026, 09.00",
+          result: "Sudah dikunjungi dan diberikan edukasi.",
+          recommendation: "Pemeriksaan dahak di puskesmas.",
+          createdAt: "18 Juli 2026, 17.30",
+          history: [
+            {
+              title: "Laporan dibuat",
+              note: "Pelaporan mandiri.",
+              time: "18 Juli 2026, 17.30",
+            },
+            {
+              title: "Laporan diambil",
+              note: "Perawat Rina menjadi penanggung jawab.",
+              time: "18 Juli 2026, 18.00",
+            },
+            {
+              title: "Laporan selesai",
+              note: "Pasien diarahkan ke layanan pemeriksaan.",
+              time: "20 Juli 2026, 10.10",
+            },
+          ],
+        },
+      ];
+      let reports =
+        JSON.parse(localStorage.getItem("siagatb_single_reports") || "null") ||
+        seeds;
+      let currentUser = JSON.parse(
+        localStorage.getItem("siagatb_single_user") || "null",
+      );
+      let selectedReportId = null;
+      function save() {
+        localStorage.setItem("siagatb_single_reports", JSON.stringify(reports));
+      }
+      function navigate(page, btn) {
+        if (page === "dashboard" && !currentUser) page = "login";
+        ["home", "report", "track", "login", "dashboard", "detail"].forEach(
+          (p) =>
+            document
+              .getElementById(p + "Page")
+              .classList.toggle("active", p === page),
+        );
+        document
+          .querySelectorAll(".nav button")
+          .forEach((b) => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (page === "dashboard") renderDashboard();
+      }
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        setTimeout(() => t.classList.remove("show"), 2500);
+      }
+      function badge(status) {
+        const m = {
+          "Baru Masuk": "s-new",
+          "Menunggu Verifikasi": "s-verify",
+          Terverifikasi: "s-verified",
+          "Kunjungan Dijadwalkan": "s-visit",
+          "Sudah Dikunjungi": "s-visited",
+          "Dirujuk untuk Pemeriksaan": "s-referred",
+          Selesai: "s-done",
+          "Laporan Tidak Valid": "s-invalid",
+        };
+        return `<span class="badge ${m[status] || "s-new"}">${status}</span>`;
+      }
+      function genCode() {
+        const nums = reports
+          .map((r) => parseInt(r.id.split("-").pop()))
+          .filter(Boolean);
+        return `TB-2026-${String(Math.max(0, ...nums) + 1).padStart(4, "0")}`;
+      }
+      reportForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const symptoms = [
+          ...document.querySelectorAll('input[name="symptom"]:checked'),
+        ].map((x) => x.value);
+        if (!symptoms.length) {
+          toast("Pilih minimal satu gejala.");
+          return;
+        }
+        if (notifyEmail.checked && !reporterEmail.value.trim()) {
+          toast("Isi alamat email bila memilih notifikasi email.");
+          return;
+        }
+        const code = genCode();
+        const r = {
+          id: code,
+          patientName: patientName.value,
+          age: +patientAge.value,
+          gender: patientGender.value,
+          phone: patientPhone.value,
+          village: patientVillage.value,
+          address: patientAddress.value,
+          symptoms,
+          coughDuration: coughDuration.value,
+          contactHistory: contactHistory.value,
+          reporterName: reporterName.value,
+          reporterRelation: reporterRelation.value,
+          reporterPhone: reporterPhone.value,
+          reporterEmail: reporterEmail.value.trim(),
+          notifyEmail: notifyEmail.checked,
+          publicNotes: publicNotes.value,
+          status: "Baru Masuk",
+          officer: "",
+          visitDate: "",
+          result: "",
+          recommendation: "",
+          createdAt: new Date().toLocaleString("id-ID", {
+            dateStyle: "long",
+            timeStyle: "short",
+          }),
+          history: [
+            {
+              title: "Laporan dibuat",
+              note: "Laporan diterima oleh Puskesmas Sukamaju.",
+              time: new Date().toLocaleString("id-ID", {
+                dateStyle: "long",
+                timeStyle: "short",
+              }),
+            },
+          ],
+        };
+        reports.unshift(r);
+        save();
+        generatedCode.textContent = code;
+        reportPanel.classList.add("hidden");
+        reportSuccess.classList.remove("hidden");
+        trackCode.value = code;
+        trackPhone.value = r.reporterPhone;
+        emailSuccessText.textContent = r.notifyEmail
+          ? `Kode laporan disiapkan untuk dikirim ke ${r.reporterEmail} (simulasi).`
+          : "Simpan kode ini untuk mengecek status laporan.";
+      });
+      function resetReport() {
+        reportForm.reset();
+        reportPanel.classList.remove("hidden");
+        reportSuccess.classList.add("hidden");
+      }
+      trackForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const r = reports.find(
+          (x) =>
+            x.id === trackCode.value.trim().toUpperCase() &&
+            x.reporterPhone === trackPhone.value.trim(),
+        );
+        trackResult.classList.remove("hidden");
+        if (!r) {
+          trackResult.innerHTML =
+            '<div class="lock-box">Laporan tidak ditemukan. Periksa kembali kode dan nomor telepon.</div>';
+          return;
+        }
+        const last = r.history[r.history.length - 1];
+        trackResult.innerHTML = `<div class="success" style="text-align:left"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><strong>${r.id}</strong><br><small>${r.patientName} — ${r.village}</small></div>${badge(r.status)}</div><hr style="border:0;border-top:1px solid #c7dfcd;margin:16px 0"><strong>Perkembangan terakhir</strong><p>${last.note}</p><small>${last.time}</small>${r.notifyEmail ? `<p style="margin-top:14px"><small>Pembaruan juga disiapkan untuk dikirim ke ${r.reporterEmail}.</small></p>` : ""}</div>`;
+      });
+      function fillLogin(email) {
+        loginUser.value = email;
+        loginPass.value = "demo123";
+      }
+      loginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (loginPass.value !== "demo123") {
+          toast("Password demo salah.");
+          return;
+        }
+        const u = loginUser.value.trim();
+        if (u === "admin@siagatb.test")
+          currentUser = { name: "Admin Puskesmas", role: "admin" };
+        else if (u === "rina@siagatb.test")
+          currentUser = { name: "Perawat Rina", role: "petugas" };
+        else if (u === "yudi@siagatb.test")
+          currentUser = { name: "Perawat Yudi", role: "petugas" };
+        else {
+          toast("Gunakan salah satu akun demo.");
+          return;
+        }
+        localStorage.setItem(
+          "siagatb_single_user",
+          JSON.stringify(currentUser),
+        );
+        navigate("dashboard");
+        toast("Login berhasil.");
+      });
+      function logout() {
+        currentUser = null;
+        localStorage.removeItem("siagatb_single_user");
+        navigate("home");
+        toast("Anda telah keluar.");
+      }
+      function renderDashboard() {
+        sideName.textContent = currentUser.name;
+        sideRole.textContent =
+          currentUser.role === "admin"
+            ? "Admin Puskesmas Sukamaju"
+            : "Petugas Puskesmas Sukamaju";
+        dashboardText.textContent =
+          currentUser.role === "admin"
+            ? "Kelola seluruh laporan dan penanggung jawab."
+            : "Lihat laporan, ambil penanganan, dan perbarui laporan yang menjadi tanggung jawab Anda.";
+        statTotal.textContent = reports.length;
+        statOpen.textContent = reports.filter((r) => !r.officer).length;
+        statOwned.textContent = reports.filter(
+          (r) => r.officer && r.status !== "Selesai",
+        ).length;
+        statDone.textContent = reports.filter(
+          (r) => r.status === "Selesai",
+        ).length;
+        recentReports.innerHTML = table(reports.slice(0, 5));
+        populateFilters();
+        renderReports();
+        renderNotifications();
+      }
+      function table(data) {
+        if (!data.length)
+          return '<div class="lock-box">Belum ada laporan.</div>';
+        return `<div class="table-wrap"><table><thead><tr><th>Kode</th><th>Pasien</th><th>Alamat</th><th>Status</th><th>Penanggung jawab</th><th>Aksi</th></tr></thead><tbody>${data.map((r) => `<tr><td><strong>${r.id}</strong><br><small>${r.createdAt}</small></td><td>${r.patientName}<br><small>${r.age} tahun, ${r.gender}</small></td><td>${r.village}<br><small>${r.address}</small></td><td>${badge(r.status)}</td><td>${r.officer || '<span style="color:#9a6b24">Belum diambil</span>'}</td><td><button class="link-btn" onclick="openDetail('${r.id}')">Lihat detail</button></td></tr>`).join("")}</tbody></table></div>`;
+      }
+      function populateFilters() {
+        statusFilter.innerHTML =
+          '<option value="">Semua status</option>' +
+          statuses.map((s) => `<option>${s}</option>`).join("");
+      }
+      function renderReports() {
+        let data = [...reports];
+        const q = (searchInput?.value || "").toLowerCase(),
+          sf = statusFilter?.value || "",
+          of = ownerFilter?.value || "";
+        if (q)
+          data = data.filter((r) =>
+            [r.id, r.patientName, r.address, r.village]
+              .join(" ")
+              .toLowerCase()
+              .includes(q),
+          );
+        if (sf) data = data.filter((r) => r.status === sf);
+        if (of === "none") data = data.filter((r) => !r.officer);
+        else if (of) data = data.filter((r) => r.officer === of);
+        reportsTable.innerHTML = table(data);
+      }
+      function renderNotifications() {
+        notificationList.innerHTML = reports
+          .slice(0, 8)
+          .map(
+            (r) =>
+              `<div style="padding:14px 0;border-bottom:1px solid #e9edf0"><strong>${r.officer ? "Pembaruan laporan" : "Laporan belum diambil"} — ${r.id}</strong><p style="margin:5px 0;color:var(--muted)">${r.patientName}, ${r.village}. ${r.officer ? `Ditangani oleh ${r.officer}.` : "Belum ada petugas penanggung jawab."}</p><button class="link-btn" onclick="openDetail('${r.id}')">Buka laporan</button></div>`,
+          )
+          .join("");
+      }
+      function showSection(section, btn) {
+        ["overview", "reports", "notifications"].forEach((s) =>
+          document
+            .getElementById(s + "Section")
+            .classList.toggle("hidden", s !== section),
+        );
+        document
+          .querySelectorAll(".side-btn")
+          .forEach((b) => b.classList.remove("active"));
+        if (btn) btn.classList.add("active");
+        if (section === "reports") renderReports();
+      }
+      function openDetail(id) {
+        selectedReportId = id;
+        const r = reports.find((x) => x.id === id);
+        navigate("detail");
+        detailTitle.textContent = `Detail ${r.id}`;
+        detailSubtitle.textContent = `Dilaporkan pada ${r.createdAt}`;
+        detailMain.innerHTML = `<div class="detail-section"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3 style="margin:0;color:var(--navy)">${r.patientName}</h3>${badge(r.status)}</div></div><div class="detail-section"><h4>Identitas dan lokasi</h4><div class="info-grid"><div class="info"><small>Usia / Jenis kelamin</small>${r.age} tahun / ${r.gender}</div><div class="info"><small>Nomor telepon</small>${r.phone}</div><div class="info"><small>Wilayah</small>${r.village}</div><div class="info"><small>Alamat</small>${r.address}</div></div></div><div class="detail-section"><h4>Informasi gejala</h4><div class="info-grid"><div class="info"><small>Gejala</small>${r.symptoms.join(", ")}</div><div class="info"><small>Lama batuk</small>${r.coughDuration}</div><div class="info"><small>Riwayat kontak</small>${r.contactHistory}</div><div class="info"><small>Catatan pelapor</small>${r.publicNotes || "-"}</div></div></div><div class="detail-section"><h4>Pelapor</h4><div class="info-grid"><div class="info"><small>Nama</small>${r.reporterName}</div><div class="info"><small>Hubungan</small>${r.reporterRelation}</div><div class="info"><small>Nomor telepon</small>${r.reporterPhone}</div><div class="info"><small>Email</small>${r.reporterEmail || "-"}</div></div></div><div class="detail-section"><h4>Riwayat aktivitas</h4><div class="timeline">${r.history.map((h) => `<div class="timeline-item"><div class="dot"></div><div><strong>${h.title}</strong><p>${h.note}</p><small>${h.time}</small></div></div>`).join("")}</div></div>`;
+        renderActionPanel(r);
+      }
+      function canEdit(r) {
+        if (currentUser.role === "admin") return true;
+        return r.officer === currentUser.name;
+      }
+      function renderActionPanel(r) {
+        if (currentUser.role === "petugas" && !r.officer) {
+          detailAction.innerHTML = `<h3 style="margin-top:0;color:var(--navy)">Penanganan laporan</h3><div class="lock-box">Anda dapat melihat seluruh detail laporan. Untuk mengubah status dan menambahkan keterangan, ambil laporan ini terlebih dahulu.</div><button class="btn btn-secondary" style="width:100%;margin-top:14px" onclick="takeReport()">Ambil Laporan</button><button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="openEmailModal()">Kirim ringkasan ke email</button>`;
+          return;
+        }
+        if (currentUser.role === "petugas" && r.officer !== currentUser.name) {
+          detailAction.innerHTML = `<h3 style="margin-top:0;color:var(--navy)">Penanganan laporan</h3><div class="owner-box">Laporan ini sedang ditangani oleh <strong>${r.officer}</strong>.</div><div class="lock-box" style="margin-top:12px">Anda tetap dapat melihat detail, tetapi tidak dapat mengubah status atau keterangan.</div><button class="btn btn-outline" style="width:100%;margin-top:12px" onclick="openEmailModal()">Kirim ringkasan ke email</button>`;
+          return;
+        }
+        const ownerControl =
+          currentUser.role === "admin"
+            ? `<div class="field" style="margin-top:14px"><label>Petugas penanggung jawab</label><select id="detailOfficer"><option value="">Belum ditentukan</option>${officers.map((o) => `<option ${o === r.officer ? "selected" : ""}>${o}</option>`).join("")}</select></div>`
+            : `<div class="owner-box" style="margin-top:12px">Anda menangani laporan ini sebagai <strong>${r.officer}</strong>.</div>`;
+        detailAction.innerHTML = `<h3 style="margin-top:0;color:var(--navy)">Tindak lanjut</h3><div class="field"><label>Status laporan</label><select id="detailStatus">${statuses.map((s) => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>${ownerControl}<div class="field" style="margin-top:14px"><label>Jadwal kunjungan</label><input id="detailVisit" value="${r.visitDate}" placeholder="Contoh: 25 Juli 2026, 09.00"></div><div class="field" style="margin-top:14px"><label>Keterangan hasil verifikasi/kunjungan</label><textarea id="detailResult">${r.result}</textarea></div><div class="field" style="margin-top:14px"><label>Rekomendasi tindak lanjut</label><textarea id="detailRecommendation">${r.recommendation}</textarea></div><button class="btn btn-primary" style="width:100%;margin-top:15px" onclick="saveDetail()">Simpan Perubahan</button><button class="btn btn-outline" style="width:100%;margin-top:10px" onclick="openEmailModal()">Kirim ringkasan ke email</button>`;
+      }
+      function takeReport() {
+        const r = reports.find((x) => x.id === selectedReportId);
+        if (r.officer) {
+          toast("Laporan sudah diambil petugas lain.");
+          openDetail(r.id);
+          return;
+        }
+        r.officer = currentUser.name;
+        r.status = "Menunggu Verifikasi";
+        r.history.push({
+          title: "Laporan diambil",
+          note: `${currentUser.name} menjadi penanggung jawab.`,
+          time: new Date().toLocaleString("id-ID", {
+            dateStyle: "long",
+            timeStyle: "short",
+          }),
+        });
+        save();
+        openDetail(r.id);
+        toast("Laporan berhasil diambil.");
+      }
+      function saveDetail() {
+        const r = reports.find((x) => x.id === selectedReportId);
+        if (!canEdit(r)) {
+          toast("Anda tidak memiliki izin mengubah laporan ini.");
+          return;
+        }
+        const oldStatus = r.status,
+          oldOfficer = r.officer;
+        r.status = detailStatus.value;
+        if (currentUser.role === "admin") r.officer = detailOfficer.value;
+        r.visitDate = detailVisit.value;
+        r.result = detailResult.value;
+        r.recommendation = detailRecommendation.value;
+        let note = "Data tindak lanjut diperbarui.";
+        if (oldOfficer !== r.officer)
+          note = `Penanggung jawab diubah dari ${oldOfficer || "belum ditentukan"} menjadi ${r.officer || "belum ditentukan"}.`;
+        else if (oldStatus !== r.status)
+          note = `Status diubah dari ${oldStatus} menjadi ${r.status}.`;
+        r.history.push({
+          title: "Pembaruan laporan",
+          note,
+          time: new Date().toLocaleString("id-ID", {
+            dateStyle: "long",
+            timeStyle: "short",
+          }),
+        });
+        save();
+        openDetail(r.id);
+        toast("Perubahan berhasil disimpan.");
+      }
+      function openEmailModal() {
+        const r = reports.find((x) => x.id === selectedReportId);
+        emailTo.value = r.reporterEmail || "";
+        emailSubject.value = `Pembaruan Laporan SiagaTB ${r.id}`;
+        emailBody.value = `Yth. ${r.reporterName},\n\nBerikut pembaruan laporan SiagaTB:\nKode: ${r.id}\nNama: ${r.patientName}\nStatus: ${r.status}\nPenanggung jawab: ${r.officer || "Belum ditentukan"}\nKeterangan: ${r.result || "-"}\nRekomendasi: ${r.recommendation || "-"}\n\nPuskesmas Sukamaju`;
+        emailModal.classList.add("show");
+      }
+      function closeEmailModal() {
+        emailModal.classList.remove("show");
+      }
+      function simulateSendEmail() {
+        if (!emailTo.value.trim()) {
+          toast("Isi email tujuan.");
+          return;
+        }
+        closeEmailModal();
+        toast("Email simulasi berhasil dikirim.");
+      }
+      save();
+    </script>
+  </body>
+</html>
